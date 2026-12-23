@@ -1,21 +1,22 @@
-# The Cleaners · Douala
+# The Cleaners
 
-Site vitrine en français conçu par CoomDev. HTML, CSS et JavaScript natifs. Images WebP, logos SVG et polices locales. Aucune compilation ni clé d’API nécessaire.
+Site vitrine React 19, TypeScript, Vite et GSAP. Interface et contenus en français, avec parcours WhatsApp sans serveur applicatif.
 
-## Aperçu
+## Lancer le projet
 
-Ouvrir index.html ou lancer `python3 -m http.server 8080` à la racine, puis ouvrir http://localhost:8080.
+Utiliser Node 22.12 ou plus récent avec npm. Exécuter `npm ci`, puis `npm run dev`. La commande `npm run build` vérifie TypeScript et crée dist. Pour contrôler cette version, lancer `npm run preview`.
 
-## Hébergement statique
+## Déployer
 
-Importer la branche main dans un hébergeur statique. Choisir la racine du dépôt, sans framework et sans commande de compilation. Publier le dossier contenant index.html, style.css, site.js et assets/. Sur GitHub Pages, choisir main et / (root) dans Settings → Pages.
+Importer la branche main sur un hébergeur compatible Vite. Utiliser la racine du dépôt, `npm run build` et le répertoire de sortie `dist`. Les liens internes par fragment fonctionnent sans réécriture d’URL. Servir en HTTPS. Les ressources graphiques, scripts et polices sont locaux.
 
-## Fonctionnement
+## Repères
 
-Le défilement pilote les masques, le cadrage et le texte de la section Notre méthode. La préférence de réduction des animations active une présentation linéaire. La demande de devis ouvre WhatsApp avec un brouillon que le visiteur peut modifier et envoyer. Aucune donnée n’est enregistrée sur le site.
+- src/Experience.tsx pilote les séquences avec useGSAP, ScrollTrigger et MorphSVGPlugin. Les animations respectent la préférence de mouvement réduit.
+- src/main.tsx regroupe les prestations, le devis et le bouton WhatsApp. Le visiteur confirme lui-même le message. Pour changer de numéro, vérifier également index.html et src/Privacy.tsx.
+- src/Privacy.tsx contient les textes d’information et les préférences. tc_choice retient le choix pendant 180 jours. tc_service contient uniquement un index de prestation pour 30 jours après accord et passage à la vérification. Le refus le supprime. Aucun outil publicitaire.
+- src/design.css définit les adaptations mobiles. Polices Inter et Barlow Condensed distribuées sous OFL dans public/assets.
 
-## Avant diffusion commerciale
+## Contrôles avant diffusion commerciale
 
-Les images sont des simulations créées pour la présentation, y compris l’uniforme et le véhicule. Confirmer le contact, les prestations et les illustrations avec The Cleaners. Pour changer le numéro, modifier les liens et les métadonnées dans index.html et la destination dans site.js. Aucune adresse de rue n’est affichée car les supports fournis divergent.
-
-Les licences de redistribution des polices sont dans assets/. Le logo et les créations graphiques restent distincts des polices.
+Confirmer la raison sociale, le siège, les références d’immatriculation, le responsable de publication, les coordonnées de l’hébergeur, les durées de conservation et les engagements commerciaux. Faire relire les textes et valider les visuels de démonstration par l’entreprise. Deux localisations différentes ont été fournies. Seule la ville de Douala apparaît.
